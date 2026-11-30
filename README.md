@@ -38,6 +38,8 @@ same [`StrategySpec`](https://github.com/wickra-lib/wickra-backtest) that
 `wickra-backtest` runs and emits a self-contained project that embeds the spec
 and calls the Wickra engine — no interpreter, no runtime spec parsing.
 
+**Site:** [compile.wickra.org](https://compile.wickra.org) — install per language, API pages, benchmarks · **Core docs:** [docs.wickra.org](https://docs.wickra.org) — the indicator catalogue the products share.
+
 Wickra Compile is the **output** side of strategy authoring: instead of wrestling
 a Pine-like input language, you write your strategy as a `StrategySpec` (data),
 and the compiler generates a standalone Rust project that embeds it verbatim and

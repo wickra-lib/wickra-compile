@@ -14,7 +14,7 @@
     <Authors>kingchenc</Authors>
     <Description>Compile a Wickra strategy spec into a standalone deployable for .NET over the Wickra C ABI: a spec produces a byte-identical manifest and generated project across every language binding.</Description>
     <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/wickra-lib/wickra-compile</PackageProjectUrl>
+    <PackageProjectUrl>https://compile.wickra.org</PackageProjectUrl>
     <RepositoryUrl>https://github.com/wickra-lib/wickra-compile</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>trading;strategy;compiler;codegen;determinism;ffi;native</PackageTags>

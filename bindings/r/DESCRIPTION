@@ -7,7 +7,7 @@ Description: R bindings for wickra-compile over its C ABI hub: a strategy spec
     is compiled into a standalone deployable and a byte-identical manifest -
     the same protocol as the CLI and every other binding.
 License: MIT + file LICENSE | Apache License 2.0
-URL: https://github.com/wickra-lib/wickra-compile
+URL: https://compile.wickra.org, https://github.com/wickra-lib/wickra-compile
 BugReports: https://github.com/wickra-lib/wickra-compile/issues
 Encoding: UTF-8
 NeedsCompilation: yes

@@ -11,7 +11,7 @@
 
   <name>wickra-compile</name>
   <description>Compile a Wickra strategy spec into a standalone deployable for the JVM over the Wickra C ABI (FFM/Panama): a spec produces a byte-identical manifest and generated project across every language binding.</description>
-  <url>https://github.com/wickra-lib/wickra-compile</url>
+  <url>https://compile.wickra.org</url>
 
   <licenses>
     <license>
