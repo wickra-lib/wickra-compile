@@ -83,6 +83,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-compile>
 - **Docs** (guides, spec reference, cookbook): <https://compile.wickra.org>
+- **C# API page:** <https://compile.wickra.org/api/csharp>
 - **Runnable example:** [`examples/csharp/`](https://github.com/wickra-lib/wickra-compile/tree/main/examples/csharp)
 
 - The main project: <https://github.com/wickra-lib/wickra-compile>

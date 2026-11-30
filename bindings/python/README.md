@@ -71,6 +71,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-compile>
 - **Docs** (guides, spec reference, cookbook): <https://compile.wickra.org>
+- **Python API page:** <https://compile.wickra.org/api/python>
 - **Runnable example:** [`examples/python/`](https://github.com/wickra-lib/wickra-compile/tree/main/examples/python)
 
 Wickra Compile ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any

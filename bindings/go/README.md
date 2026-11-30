@@ -112,6 +112,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-compile>
 - **Docs** (guides, spec reference, cookbook): <https://compile.wickra.org>
+- **Go API page:** <https://compile.wickra.org/api/go>
 - **Runnable example:** [`examples/go/`](https://github.com/wickra-lib/wickra-compile/tree/main/examples/go)
 
 - The main project: <https://github.com/wickra-lib/wickra-compile>
