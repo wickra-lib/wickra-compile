@@ -99,6 +99,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-compile>
 - **Docs** (guides, spec reference, cookbook): <https://compile.wickra.org>
+- **R API page:** <https://compile.wickra.org/api/r>
 - **Runnable example:** [`examples/r/`](https://github.com/wickra-lib/wickra-compile/tree/main/examples/r)
 
 - The main project: <https://github.com/wickra-lib/wickra-compile>
