@@ -1465,9 +1465,9 @@ dependencies = [
 
 [[package]]
 name = "wickra-backtest"
-version = "0.2.3"
+version = "0.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54a2b656e2bceb7638ce6e1752c0a73f1ea736508cb03565da3e0e28c8b59f89"
+checksum = "be0851ad117708221bc912ce573ac0198ae9527671f3b7d5881a3b73cc863b3e"
 dependencies = [
  "wickra-backtest-core",
  "wickra-backtest-data",
@@ -1475,9 +1475,9 @@ dependencies = [
 
 [[package]]
 name = "wickra-backtest-core"
-version = "0.2.3"
+version = "0.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5e7be2d327c5670e9ffdb9c726714cbb204730ff9a00e1b869364256b9c9dfc2"
+checksum = "6e569d7890d231e5b0c4f483ad9a7c91172aace999b11df18c842e7c7778cd24"
 dependencies = [
  "schemars",
  "serde",
@@ -1488,9 +1488,9 @@ dependencies = [
 
 [[package]]
 name = "wickra-backtest-data"
-version = "0.2.3"
+version = "0.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7348293eba9e170a5d496446d1acd0ba1f02e950ecc64f766e688dd673a4dd99"
+checksum = "ec14938d1df0e0db7444e4fc2f21669e9ca2fa9273e372ebaca0862b812bcd53"
 dependencies = [
  "serde_json",
  "wickra-backtest-core",
@@ -1563,9 +1563,9 @@ dependencies = [
 
 [[package]]
 name = "wickra-core"
-version = "2.2.1"
+version = "2.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9509eb4af5a3d5036e16c11039032e5c834041117851f4833dbf961161974743"
+checksum = "a20099a1845d9f1bcaae959cdf7d89615eee938fa8a700e6188313752bf20219"
 dependencies = [
  "rayon",
  "thiserror",
@@ -1574,9 +1574,9 @@ dependencies = [
 
 [[package]]
 name = "wickra-simd"
-version = "2.2.1"
+version = "2.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3cbff8e9a1d8a87ce3206db66056181f70b833645219c7cc2a77abb00a083663"
+checksum = "d2f27349af2d1c4a196aced3681f5645b8f51cef3a965313a3402899f166207a"
 
 [[package]]
 name = "winapi-util"
