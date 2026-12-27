@@ -1,6 +1,8 @@
 # Targets
 
-A `CompileSpec` picks one of three artifact shapes with its `target` field.
+A `CompileSpec` picks one of three artifact shapes with its `target` field. All three
+carry the strategy spec and give it back; none runs the strategy yet.
+[TEMPLATES.md](TEMPLATES.md#what-the-generated-code-does) lists what each one offers.
 
 ## `wasm`
 
@@ -21,7 +23,7 @@ rustup target add wasm32-unknown-unknown
 { "kind": "binary" }
 ```
 
-A self-contained native executable for the host platform. No extra target
+A native executable for the host platform, which prints the spec it carries. No extra target
 toolchain is needed beyond a working Rust install.
 
 ## `no_std`
@@ -30,7 +32,7 @@ toolchain is needed beyond a working Rust install.
 { "kind": "no_std", "mcu": "thumbv7em-none-eabihf" }
 ```
 
-A bare-metal `no_std` artifact for a microcontroller. The `mcu` triple is
+A static `no_std` library for a microcontroller. The `mcu` triple is
 required and must be one of the allowlisted targets below. Install it with
 `rustup target add <triple>`.
 

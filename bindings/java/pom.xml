@@ -10,7 +10,7 @@
   <packaging>jar</packaging>
 
   <name>wickra-compile</name>
-  <description>Compile a Wickra strategy spec into a standalone deployable for the JVM over the Wickra C ABI (FFM/Panama): a spec produces a byte-identical manifest and generated project across every language binding.</description>
+  <description>Turn a Wickra strategy spec into a ready-to-build Rust project, from the JVM over the Wickra C ABI (FFM/Panama): a spec produces a byte-identical manifest and generated project across every language binding.</description>
   <url>https://compile.wickra.org</url>
 
   <licenses>

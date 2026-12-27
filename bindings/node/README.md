@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — compile a strategy spec into a standalone deployable" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — turn a strategy spec into a ready-to-build project" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/ci.svg)](https://github.com/wickra-lib/wickra-compile/actions/workflows/ci.yml)
@@ -14,9 +14,10 @@
 **Turn a strategy spec into a project of its own — for Node.js. `npm install wickra-compile`.**
 
 Node.js bindings for [`wickra-compile`](https://github.com/wickra-lib/wickra-compile),
-powered by Rust via [napi-rs](https://napi.rs/): compile a Wickra strategy spec
-into a standalone deployable and get a **deterministic manifest** — byte-identical
-to every other language binding.
+powered by Rust via [napi-rs](https://napi.rs/): turn a Wickra strategy spec into a
+Rust project that is ready to build and get a **deterministic manifest** —
+byte-identical to every other language binding. The project holds the spec and hands it
+back; it does not execute it so far.
 
 ## Install
 

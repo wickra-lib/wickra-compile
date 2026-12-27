@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — compile a strategy spec into a standalone deployable" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — turn a strategy spec into a ready-to-build project" width="100%"></a>
 </p>
 
 [![Built on Wickra](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/built-on.svg)](https://github.com/wickra-lib/wickra)
@@ -25,13 +25,15 @@
 
 ---
 
-**Compile a strategy spec into a standalone deployable: a WASM module, a
-self-contained binary, or a `no_std` artifact for microcontrollers. Write once
-as data, deploy anywhere.**
+**Turn a strategy spec into a Rust project that is ready to build — for WebAssembly,
+as a native program, or as a `no_std` library for a microcontroller — with the
+validated spec built in.**
 
 It takes the [`StrategySpec`](https://github.com/wickra-lib/wickra-backtest/blob/main/docs/STRATEGY_SPEC.md)
-that `wickra-backtest` runs and emits a self-contained project that embeds the spec
-and calls the Wickra engine — no interpreter, no runtime spec parsing.
+that `wickra-backtest` runs, checks it, and writes the project around it. What the
+generated code does today is hand the spec back, from inside the module, the program or
+the library. It does not run the strategy yet; that is the first open item on the
+[roadmap](ROADMAP.md).
 
 Each language's calls are on **[compile.wickra.org](https://compile.wickra.org)**, the indicators a spec can name on [docs.wickra.org](https://docs.wickra.org/Indicators-Overview).
 
@@ -188,8 +190,8 @@ Before you compile a strategy you will want to know what it does, and that is an
 repository's work:
 
 - [**wickra-backtest**](https://github.com/wickra-lib/wickra-backtest) — runs the same
-  `StrategySpec` over history. Its engine is also what a generated WASM or native
-  project calls.
+  `StrategySpec` over history. The spec you compile is checked against its types, and
+  a generated WASM or native project lists it as a dependency.
 - [**wickra-darwin**](https://github.com/wickra-lib/wickra-darwin) — finds such a spec
   by evolution, if you do not have one yet.
 - [**wickra-embed**](https://github.com/wickra-lib/wickra-embed) and

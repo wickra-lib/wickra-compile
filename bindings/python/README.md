@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — compile a strategy spec into a standalone deployable" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — turn a strategy spec into a ready-to-build project" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/ci.svg)](https://github.com/wickra-lib/wickra-compile/actions/workflows/ci.yml)
@@ -14,9 +14,10 @@
 **Turn a strategy spec into a project of its own — for Python. `pip install wickra-compile`.**
 
 Python bindings for [`wickra-compile`](https://github.com/wickra-lib/wickra-compile):
-compile a Wickra strategy spec into a standalone deployable (a WASM module, a
-self-contained binary, or a `no_std` artifact) and get a **deterministic
-manifest** — byte-identical to every other language binding.
+turn a Wickra strategy spec into a Rust project (for a WASM module, a native program or
+a `no_std` library) and get a **deterministic manifest** — byte-identical to every
+other language binding. For now a built project gives the spec back and leaves running
+it to `wickra-backtest`.
 
 ## Install
 

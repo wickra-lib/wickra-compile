@@ -9,7 +9,7 @@ From the spec you write to the files that come out:
 | [TEMPLATES.md](TEMPLATES.md) | The project that is generated, file by file |
 | [DETERMINISM.md](DETERMINISM.md) | What the manifest's hashes cover, and what a compiled binary cannot promise |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Where in the code each stage lives |
-| [Cookbook.md](Cookbook.md) | Whole runs, from a spec to a deployed artifact |
+| [Cookbook.md](Cookbook.md) | Whole runs, from a spec to a generated project |
 
 ## Editing the docs
 

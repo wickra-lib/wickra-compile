@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — compile a strategy spec into a standalone deployable" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — turn a strategy spec into a ready-to-build project" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/ci.svg)](https://github.com/wickra-lib/wickra-compile/actions/workflows/ci.yml)
@@ -13,8 +13,9 @@
 
 **Turn a strategy spec into a project of its own — for Go. `go get github.com/wickra-lib/wickra-compile-go`.**
 
-For a deployment service written in Go: it takes a strategy as JSON, returns a Rust
-project that runs only this strategy, and can call `cargo` to finish it.
+For a build service written in Go: it takes a strategy as JSON, returns a Rust project
+with the validated strategy inside, and can call `cargo` to build it. What was built
+returns the strategy's spec; it does not trade by it yet.
 
 ## Install
 

@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use clap::{Parser, ValueEnum};
 use wickra_compile_core::OptLevel;
 
-/// Compile a Wickra strategy spec into a standalone deployable.
+/// Turn a Wickra strategy spec into a ready-to-build Rust project.
 #[derive(Parser, Debug)]
 #[command(name = "wickra-compile", version, about)]
 pub struct Args {

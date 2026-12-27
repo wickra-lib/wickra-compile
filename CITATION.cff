@@ -2,11 +2,10 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "wickra-compile"
 abstract: >-
-  A deterministic multi-symbol feature store built on the Wickra core: a
-  data-driven FeatureSpec is folded over each symbol's history with 495 O(1)
-  streaming indicators, labels are joined over a forward horizon, and the result
-  is materialized as a feature matrix, exposed as a JSON-over-C-ABI data API in
-  ten languages.
+  A code generator for trading strategies written as data: a JSON StrategySpec is
+  validated and built into a Rust project for WebAssembly, a native program or a
+  no_std library, together with a manifest of its files and hashes that is
+  byte-identical across ten languages. Exposed as a JSON-over-C-ABI data API.
 type: software
 version: "0.2.3"
 date-released: "2026-11-27"
@@ -20,7 +19,7 @@ license:
   - Apache-2.0
 keywords:
   - trading
-  - features
-  - indicators
-  - streaming
+  - code-generation
+  - webassembly
+  - no-std
   - finance

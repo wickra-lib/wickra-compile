@@ -1124,7 +1124,7 @@ jobs:
           fail_on_unmatched_files: false
           draft: true
           body: |
-            wickra-compile ${{ github.ref_name }} — compile a strategy spec into a standalone deployable: a WASM module, a self-contained binary or a `no_std` artifact for microcontrollers. It takes the JSON StrategySpec that wickra-backtest runs and generates a project of its own with the spec built in. Native Rust, Python, Node.js, WASM plus a C ABI hub for C, C++, C#, Go, Java, R — every binding returns the byte-identical manifest for the same spec.
+            wickra-compile ${{ github.ref_name }} — turn a strategy spec into a Rust project that is ready to build: for WebAssembly, as a native program or as a `no_std` library. It takes the JSON StrategySpec that wickra-backtest runs, validates it and builds it in; the generated code hands the spec back and does not run the strategy yet. Native Rust, Python, Node.js, WASM plus a C ABI hub for C, C++, C#, Go, Java, R — every binding returns the byte-identical manifest for the same spec.
 
             ### Install
 

@@ -1,7 +1,8 @@
 # Architecture
 
-Wickra Compile turns a strategy spec (data) into a standalone deployable project
-(code) and, optionally, builds it. The moat is a **deterministic manifest**: the
+Wickra Compile turns a strategy spec (data) into a Rust project (code) that has the
+spec built in and, optionally, builds it. The project hands the spec back; it does not
+run the strategy yet. The moat is a **deterministic manifest**: the
 same `CompileSpec` produces byte-identical metadata on every run and in every
 language binding.
 

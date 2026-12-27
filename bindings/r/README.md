@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — compile a strategy spec into a standalone deployable" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — turn a strategy spec into a ready-to-build project" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/ci.svg)](https://github.com/wickra-lib/wickra-compile/actions/workflows/ci.yml)
@@ -13,8 +13,9 @@
 
 **Turn a strategy spec into a project of its own — for R. Package `wickracompile` on r-universe.**
 
-You found the parameters in R; the strategy has to run where R does not. This package
-writes the program for it: WebAssembly, a native binary, or firmware.
+You found the parameters in R and want the strategy where R does not run. This package
+writes a Rust project that carries it, for WebAssembly, a native binary or a `no_std`
+library. The project returns the strategy as data; it does not compute its signals yet.
 
 ## Install
 

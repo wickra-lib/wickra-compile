@@ -1,6 +1,6 @@
 [package]
 name = "wickra-compile-core"
-description = "Codegen core: compile a Wickra strategy spec into a standalone deployable with a deterministic manifest."
+description = "Codegen core: turn a Wickra strategy spec into a ready-to-build Rust project with a deterministic manifest."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

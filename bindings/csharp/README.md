@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — compile a strategy spec into a standalone deployable" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — turn a strategy spec into a ready-to-build project" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/ci.svg)](https://github.com/wickra-lib/wickra-compile/actions/workflows/ci.yml)
@@ -13,9 +13,10 @@
 
 **Turn a strategy spec into a project of its own — for C#. `dotnet add package Wickra.Compile`.**
 
-Generate from .NET what you deploy elsewhere: a WebAssembly module, a native program
-or firmware that runs one strategy and nothing else. `Compiler` returns the list of
-files with their hashes, and writes and builds them if you ask it to.
+Generate from .NET a Rust project that carries one strategy: for a WebAssembly module, a
+native program or a `no_std` library. `Compiler` returns the list of files with their
+hashes, and writes and builds them if you ask it to. The result hands the strategy's
+spec back; running it is not built in yet.
 
 ## Install
 
@@ -57,7 +58,7 @@ before you read `manifest` from it.
 
 ### Determinism
 
-Keep the `project_hash` of what you deployed: generating the same spec again, on
+Keep the `project_hash` of what you generated: generating the same spec again, on
 another machine or from the CLI, has to give that hash, and a different one means
 that spec, target or compiler version changed.
 

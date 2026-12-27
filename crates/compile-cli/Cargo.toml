@@ -1,6 +1,6 @@
 [package]
 name = "wickra-compile"
-description = "CLI for wickra-compile: turn a strategy spec into a standalone deployable (WASM, binary, or no_std)."
+description = "CLI for wickra-compile: turn a strategy spec into a ready-to-build Rust project (WASM, binary, or no_std)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
