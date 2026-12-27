@@ -1,8 +1,8 @@
 # Roadmap
 
-Wickra Compile is early (0.1.0, unreleased). Direction, not a promise.
+Wickra Compile is released and pre-1.0. Direction, not a promise.
 
-## 0.1.0 — first release
+## Shipped
 
 - The codegen core: `CompileSpec` → validated, canonical, deterministic manifest.
 - Three targets: `wasm` (module), `binary` (self-contained executable), `no_std`

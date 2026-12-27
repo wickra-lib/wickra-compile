@@ -2,8 +2,8 @@
 
 ## Supported versions
 
-Security fixes land on `main` and ship in the next release. `0.2.3` is the
-first published release; no earlier version exists to support.
+Security fixes land on `main` and ship in the next release. Only the latest release,
+`0.2.3`, is supported.
 
 | Version | Supported |
 |---------|-----------|
@@ -30,3 +30,16 @@ any code generator that runs a compiler:
   network/file-system access.
 
 See [THREAT_MODEL.md](THREAT_MODEL.md) for the full analysis.
+
+## Checking the compiler you downloaded
+
+What this repository releases is attested, crate by crate and archive by archive
+(crates, wheels and sdist, NuGet package, jar, C ABI archives; not the CLI archives):
+
+```bash
+gh attestation verify <file> --repo wickra-lib/wickra-compile
+```
+
+What you generate with it carries no attestation; that is yours to add. The npm
+packages, the signed tags and the dependency policy are described in
+[Releases and supply chain](https://docs.wickra.org/Releases-and-Supply-Chain).
