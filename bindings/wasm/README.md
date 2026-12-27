@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — compile a strategy spec into a standalone deployable" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — turn a strategy spec into a ready-to-build project" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/ci.svg)](https://github.com/wickra-lib/wickra-compile/actions/workflows/ci.yml)
@@ -11,7 +11,7 @@
 
 ---
 
-**Part of the [Wickra ecosystem](#ecosystem): — for WASM. `npm install wickra-compile-wasm` — pure WebAssembly, runs anywhere a modern JS engine does.**
+**Turn a strategy spec into a project of its own — for WASM: the generator in a page, without the build.**
 
 WebAssembly bindings for the Wickra strategy compiler, built from Rust with
 [wasm-bindgen](https://wasm-bindgen.github.io/wasm-bindgen/). A `Compiler` is
@@ -22,7 +22,7 @@ other Wickra Compile binding.
 ## Install
 
 ```bash
-npm install wickra-compile-wasm
+npm install wickra-compile-wasm   # built for bundlers: Vite with vite-plugin-wasm, webpack with asyncWebAssembly
 ```
 
 ### Building from this repository (contributors)
@@ -37,9 +37,7 @@ The output lands in `pkg/`.
 ## Quick start
 
 ```js
-import init, { Compiler } from "wickra-compile-wasm";
-
-await init();
+import { Compiler } from "wickra-compile-wasm";
 
 const compiler = new Compiler();
 const out = JSON.parse(
@@ -62,20 +60,14 @@ const out = JSON.parse(
     }),
   ),
 );
-console.log(out.project_hash); // the deterministic manifest hash
+console.log(out.manifest.project_hash); // the deterministic manifest hash
 ```
 
 ### Surface
 
-- **`new Compiler()`** — construct a compiler handle.
-- **`compiler.command(cmdJson) -> string`** — apply a command envelope
-  (`{"cmd":"...", ...}`) and return the response JSON. Commands: `compile`,
-  `targets`, `version`, `artifact_bytes`, `reset`.
-- **`compiler.version() -> string`** and the module-level **`version()`** — the
-  crate version.
-
-A malformed command, an unknown command name, or an invalid spec is reported
-in-band as `{"ok":false,"error":...}` (the response JSON), not thrown.
+`new Compiler().command(json)` with `cmd` set to `compile` and `dry_run` to `true`
+returns the manifest; `targets` fills a select box. `compile` can be called while the
+visitor types: an unfinished spec answers `"ok":false` and throws nothing.
 
 ### No toolchain in the browser
 
@@ -88,27 +80,15 @@ the native run — the exact cross-language golden invariant.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of wasm-bindgen, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-compile/blob/main/BENCHMARKS.md).
+Natively a project is generated in 42 to 47 µs. In the browser nobody has measured it
+yet; the work is the same templates and hashes
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-compile/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-compile>
-- **Docs** (guides, spec reference, cookbook): <https://compile.wickra.org>
-- **Runnable example:** [`examples/wasm/`](https://github.com/wickra-lib/wickra-compile/tree/main/examples/wasm)
-
-- The main project: <https://github.com/wickra-lib/wickra-compile>
-- Documentation: <https://wickra.org>
-
-Wickra Compile ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **WebAssembly API page:** <https://compile.wickra.org/api/wasm>
+- **Example page:** [`examples/wasm/compile.html`](https://github.com/wickra-lib/wickra-compile/blob/main/examples/wasm/compile.html)
+- **To build what was generated:** the CLI, or [`wickra-compile`](https://www.npmjs.com/package/wickra-compile) on a server
 
 ## Security
 

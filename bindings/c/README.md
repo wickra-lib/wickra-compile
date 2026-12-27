@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — compile a strategy spec into a standalone deployable" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — turn a strategy spec into a ready-to-build project" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/ci.svg)](https://github.com/wickra-lib/wickra-compile/actions/workflows/ci.yml)
@@ -11,7 +11,7 @@
 
 ---
 
-**Part of the [Wickra ecosystem](#ecosystem): — for C / C++. `cargo build -p wickra-compile-c --release` — a prebuilt shared/static library plus a generated `wickra_compile.h`, no system dependencies.**
+**Turn a strategy spec into a project of its own — for C / C++. Five functions in `wickra_compile.h`, and `wickra_compile.hpp` for C++.**
 
 The C ABI hub for `wickra-compile`: a tiny, JSON-shaped surface that every
 C-capable language (C, C++, C#, Go, Java, R) links against. It exposes an opaque
@@ -20,21 +20,16 @@ handle plus a `command(json) -> json` entry point mirroring
 
 ## Install
 
-Grab the prebuilt header + library for your platform from the
-[GitHub releases](https://github.com/wickra-lib/wickra-compile/releases) — each archive
-has `wickra_compile.h`, the C++ wrapper where the binding ships one, and the shared/static
-library — or build from source:
-
 ```bash
+# wickra-compile-c-<target>.tar.gz holds both headers and the library:
+#   https://github.com/wickra-lib/wickra-compile/releases
+# The same from source, library in target/release/, headers in bindings/c/include/:
 cargo build -p wickra-compile-c --release
-# -> target/release/libwickra_compile.{so,dylib} or wickra_compile.dll (+ import lib) + a staticlib
 ```
-
-Then compile against the header and link the library.
 
 ## Quick start
 
-[`examples/c/compile.c`](https://github.com/wickra-lib/wickra-compile/blob/main/examples/c/compile.c) is the runnable example the CI smoke job executes; in full:
+[`examples/c/compile.c`](https://github.com/wickra-lib/wickra-compile/blob/main/examples/c/compile.c) asks for the manifest of an SMA cross, a dry run that needs no Rust toolchain:
 
 ```c
 /* A runnable C example: compile a strategy spec (dry run) through the
@@ -140,24 +135,15 @@ regenerate it with `cbindgen --config cbindgen.toml --output include/wickra_comp
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of the C ABI itself, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-compile/blob/main/BENCHMARKS.md).
+A dry run costs about 45 µs in the core: 43 for a WASM project, 47 for a `no_std`
+one. The answer of the length query is kept, so asking twice does not compile twice
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-compile/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-compile>
-- **Docs** (guides, spec reference, cookbook): <https://compile.wickra.org>
-- **Runnable example:** [`examples/c/`](https://github.com/wickra-lib/wickra-compile/tree/main/examples/c)
-
-Wickra Compile ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **API page:** <https://compile.wickra.org/api/c>
+- **For firmware authors:** [TARGETS.md](https://github.com/wickra-lib/wickra-compile/blob/main/docs/TARGETS.md) lists the `thumbv*` targets
+- **Examples:** [`compile.c`, `compile.cpp`](https://github.com/wickra-lib/wickra-compile/tree/main/examples/c)
 
 ## Security
 

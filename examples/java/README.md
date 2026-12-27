@@ -1,25 +1,25 @@
 # Wickra Compile examples — Java
 
-Runnable Java examples for the [Wickra Compile Java binding](../../bindings/java). The binding reaches the C ABI
-through the Foreign Function & Memory API (JDK 22+), so build the library once
-and point the JVM at it with `-Dnative.lib.dir`:
+`Compile.java` needs no build file and no JSON library: it sends a spec as text through
+the [Java binding](../../bindings/java) and prints the text that returns.
 
 ```bash
 cargo build -p wickra-compile-c --release
+mvn -f bindings/java/pom.xml -q package -DskipTests
 ```
 
 ## Run
 
-As the CI examples job runs it, from the repository root:
-
 ```bash
-mvn -f bindings/java/pom.xml -q package -DskipTests
 javac -cp bindings/java/target/classes examples/java/Compile.java -d examples/java/out
-java --enable-native-access=ALL-UNNAMED  -Dnative.lib.dir="$PWD/target/release"  -cp "bindings/java/target/classes:examples/java/out" Compile
+java --enable-native-access=ALL-UNNAMED -Dnative.lib.dir="$PWD/target/release" \
+     -cp "bindings/java/target/classes:examples/java/out" Compile
 ```
+
+Windows separates the class path with `;`.
 
 ## The examples
 
 | Example | What it does |
 |---------|--------------|
-| `Compile.java` | A runnable Java example: compile a strategy spec (dry run) through the binding. |
+| `Compile.java` | Generates nothing on disk; CI checks that its `project_hash` is everybody's. |

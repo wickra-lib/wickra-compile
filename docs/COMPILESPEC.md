@@ -21,7 +21,7 @@ any binding.
 | `strategy` | object | — (required) | The `StrategySpec` to compile. Opaque to the compiler; it is validated by round-tripping through `wickra_backtest::StrategySpec` and embedded as data. |
 | `target` | tagged object | — (required) | The artifact to emit. See [TARGETS.md](TARGETS.md). |
 | `opt_level` | `"debug"` \| `"release"` \| `"size"` | `"release"` | The optimisation profile of the generated project. |
-| `embed_data` | `DatasetRef` \| `null` | `null` | Optional candle data to embed into the artifact. |
+| `embed_data` | `DatasetRef` \| `null` | `null` | Optional candle data to write into the project. The generated code does not read it yet. |
 | `crate_name` | string \| `null` | derived | The generated crate's name. When omitted it is derived from the strategy `symbol`, sanitised to `^[a-z][a-z0-9_]*$`. |
 
 ## `target`

@@ -1,14 +1,11 @@
 # Wickra Compile WASM examples
 
-Browser demos for the [Wickra Compile WASM binding](../../bindings/wasm): an HTML page whose module script
-loads the package the same way (`init()`, then construct), builds the same
-object every other binding builds and prints the same output into the page, so
-the pattern transfers one-to-one to your own page.
+`compile.html` has one button. It compiles an SMA cross with the
+[WebAssembly build](../../bindings/wasm) of the compiler, lists each generated file
+with its SHA-256 and size, and compiles the same spec again with its keys in another
+order to show that the hash stays.
 
 ## Build
-
-The WASM module ships as a `wasm-pack` `--target web` bundle. Build it once from
-the repository root:
 
 ```bash
 wasm-pack build bindings/wasm --target web
@@ -16,28 +13,20 @@ wasm-pack build bindings/wasm --target web
 
 ## Serve
 
-ES modules and `fetch()` both need a real HTTP origin, not `file://`. Any static
-server from the repository root works:
+From the repository root, because the page imports `bindings/wasm/pkg/`:
 
 ```bash
-# Python:
 python -m http.server 8000
-
-# Or Node:
-npx http-server -p 8000
+# http://localhost:8000/examples/wasm/compile.html
 ```
-
-Then open the demo at `http://localhost:8000/examples/wasm/<file>`. CI cannot open
-a browser; it extracts the `<script type="module">` and parses it with
-`node --check`, so a broken edit fails there rather than in a reader's tab.
 
 ## Demos
 
 | Demo | What it shows |
 |------|---------------|
-| `compile.html` | A runnable example against this binding. |
+| `compile.html` | What a browser can do of the compiler: everything but `cargo build`. CI checks the syntax of its script. |
 
 ## See also
 
-- [`bindings/wasm/README.md`](../../bindings/wasm/README.md) — install, quick start and the API of the package.
-- [`examples/README.md`](../README.md) — the same example in every other language.
+- [`bindings/wasm/README.md`](../../bindings/wasm/README.md) — the package for a bundler.
+- [`docs/DETERMINISM.md`](../../docs/DETERMINISM.md) — why the order of the keys is irrelevant.

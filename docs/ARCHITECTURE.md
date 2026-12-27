@@ -1,7 +1,7 @@
 # Architecture
 
-Wickra Compile turns a strategy **spec** (data) into a standalone deployable
-project, and reports a deterministic **manifest** describing exactly what it
+Wickra Compile turns a strategy **spec** (data) into a Rust project with that spec
+built in, and reports a deterministic **manifest** describing exactly what it
 generated. Everything that matters for reproducibility lives in one Rust crate,
 `wickra-compile-core`; every other component is a thin shell around it.
 

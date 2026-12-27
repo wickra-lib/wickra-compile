@@ -2,18 +2,18 @@
 
 ## Supported versions
 
-Security fixes land on `main` and ship in the next release. `0.2.3` is the
-first published release; no earlier version exists to support.
+Security fixes land on `main` and ship in the next release. Only the latest release,
+`0.2.4`, is supported.
 
 | Version | Supported |
 |---------|-----------|
-| 0.2.3 (latest) | ✅ |
+| 0.2.4 (latest) | ✅ |
 
 ## Reporting a vulnerability
 
 Please report suspected vulnerabilities privately via
 [GitHub Security Advisories](https://github.com/wickra-lib/wickra-compile/security/advisories/new),
-not in public issues. We aim to acknowledge within a few days and to coordinate a
+not in public issues. We acknowledge a report within 5 working days and coordinate a
 fix and disclosure timeline with you.
 
 ## Codegen note (read before running the build step)
@@ -30,3 +30,16 @@ any code generator that runs a compiler:
   network/file-system access.
 
 See [THREAT_MODEL.md](THREAT_MODEL.md) for the full analysis.
+
+## Checking the compiler you downloaded
+
+What this repository releases is attested, crate by crate and archive by archive
+(crates, wheels and sdist, NuGet package, jar, C ABI archives; not the CLI archives):
+
+```bash
+gh attestation verify <file> --repo wickra-lib/wickra-compile
+```
+
+What you generate with it carries no attestation; that is yours to add. The npm
+packages, the signed tags and the dependency policy are described in
+[Releases and supply chain](https://docs.wickra.org/Releases-and-Supply-Chain).

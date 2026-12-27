@@ -19,6 +19,13 @@ toolchain. This document is deliberately explicit about that.
 - A user compiling a **third-party spec** they did not write (elevated risk).
 - A downstream consumer trusting a published manifest.
 
+## Trust boundary
+
+There are two. The `CompileSpec` crosses the first as JSON, and nothing in it is
+trusted until it is validated. The second is the build step: from there on `cargo` and
+every dependency of the generated project run with the rights of whoever started it,
+and are trusted.
+
 ## Threats and mitigations
 
 - **Template injection.** A malicious spec value could try to inject Rust or

@@ -5,7 +5,7 @@ using System.Text.Json;
 namespace Wickra.Compile;
 
 /// <summary>
-/// Compiles a Wickra strategy spec into a standalone deployable and a
+/// Turns a Wickra strategy spec into a ready-to-build Rust project and a
 /// deterministic manifest, driven by JSON commands over the Wickra C ABI.
 /// Construct one, drive it with command JSON (<c>compile</c>, <c>targets</c>,
 /// <c>version</c>, <c>artifact_bytes</c>, <c>reset</c>) and read back the

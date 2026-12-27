@@ -1,6 +1,6 @@
 [package]
 name = "wickra-compile-python"
-description = "Python bindings for wickra-compile: compile a strategy spec into a standalone deployable."
+description = "Python bindings for wickra-compile: turn a strategy spec into a ready-to-build Rust project."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

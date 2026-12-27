@@ -28,7 +28,7 @@ import (
 	"unsafe"
 )
 
-// Compiler compiles a Wickra strategy spec into a standalone deployable and a
+// Compiler turns a Wickra strategy spec into a ready-to-build Rust project and a
 // deterministic manifest, driven by JSON commands.
 type Compiler struct {
 	handle *C.WickraCompiler

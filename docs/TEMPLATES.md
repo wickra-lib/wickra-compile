@@ -8,14 +8,28 @@ a hostile spec cannot inject code.
 
 For a given `CompileSpec` the core emits a minimal, buildable crate:
 
-- `Cargo.toml` — the crate name, the target-appropriate profile, and the pinned
-  engine dependency.
+- `Cargo.toml` — the crate name, the profile of the chosen optimisation level and, for
+  `wasm` and `binary`, a dependency on `wickra-backtest` at a fixed version. The
+  generated code does not call it yet. `no_std` has no dependency.
 - `src/spec.json` — the strategy, written as **canonical JSON data**.
-- `src/main.rs` (or `src/lib.rs` for `wasm`) — a fixed driver that loads
-  `spec.json` at build time and hands it to the Wickra engine.
-- target scaffolding as needed (e.g. a `no_std` entry point for the MCU target).
+- `src/main.rs` for `binary`, `src/lib.rs` for `wasm` and `no_std` — a fixed source
+  that includes `spec.json` at build time (`include_str!`) and hands it back.
+- `.cargo/config.toml` for `wasm` and `no_std` — the build target.
+- `src/candles.csv` — the dataset of `embed_data`, where the spec names one. No
+  generated source reads it.
 
 The exact file set is what the manifest enumerates, in path order.
+
+## What the generated code does
+
+| Target | Its source |
+|--------|------------|
+| `wasm` | Exports two functions to JavaScript: `strategy_spec()` returns the spec, `strategy_symbol()` the symbol in it. |
+| `binary` | Prints the symbol and the spec, then ends. |
+| `no_std` | A static library without an allocator: `strategy_spec()` returns the spec, `strategy_spec_ptr()` and `strategy_spec_len()` its address and length. They are Rust functions; none is exported under a C name. The panic handler halts. |
+
+None of the three takes a price, computes an indicator or gives a signal. Running the
+strategy is the first open item in [ROADMAP.md](../ROADMAP.md).
 
 ## The spec is data, never code
 
@@ -23,8 +37,7 @@ This is the security invariant: **the strategy never passes through the template
 engine.** Field values from the strategy — symbol names, indicator names,
 parameters — are written into `src/spec.json` via the JSON serialiser, which
 escapes them. The generated Rust sources are fixed templates with **no** spec
-substitution; they read the strategy at build time by deserialising the embedded
-JSON, exactly as any binding does at run time.
+substitution; they include the JSON as a string at build time.
 
 So a strategy whose `symbol` is `"btc\"; std::process::exit(1); //"` produces a
 JSON string with that value escaped inside `spec.json`. It never becomes Rust

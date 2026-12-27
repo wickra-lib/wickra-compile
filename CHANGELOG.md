@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-27
+
+The documentation says what a generated project does today: it carries the strategy spec and hands it back, it does not run the strategy yet. Dependencies are refreshed; the library code is unchanged.
+
+### Changed
+
+- **Built on wickra-core 2.2.2.** Fifteen bounded oscillators, among them
+  `Stochastic`, `WilliamsR`, `Cmo` and `Tsi`, stay inside their documented range at
+  saturation; other values of these indicators move by at most a few units in the last
+  place.
+- **The family pins follow the owners' releases.** `wickra-backtest` =0.2.3 ->
+  =0.2.4 -- the exact pins this repository keeps on its siblings move to the
+  versions those repositories release in the same train, and every tracked
+  lockfile follows.
+- **A release is not measured by Codecov.** A version bump changes generated
+  version strings, which counted as untested lines; the tests run as before.
+- **macOS is tested once, after the merge.** `ci.yml` runs a pull request on
+  Linux and Windows; the push to `main` adds one macOS job that runs the same steps
+  for every binding, and a release publishes only once that run is green.
+- **A release no longer asks Maven Central for its own version.** The check
+  whether a version is already on Maven Central read it with `mvn help:evaluate`,
+  which first downloads maven-help-plugin from Central; under Central's
+  throttling (429) that download failed a release's Maven job. The version is
+  now read from `bindings/java/pom.xml` directly.
+- **The READMEs say what this repository has.** The WebAssembly quick start read
+  `project_hash` from the wrong place and called an `init()` the npm package does not
+  export; the first sentence of the root README and of eight binding READMEs was cut
+  off.
+- **Dependency updates from Dependabot (#107-#109):** `@napi-rs/cli` 3.11.1 in the
+  Node.js lock file, `Microsoft.NET.Test.Sdk` 18.12.0 and thirteen GitHub Actions.
+
+### Security
+
+- **`Cargo.lock` takes `serde_json` 1.0.157, `serde` 1.0.230 and
+  `pin-project-lite` 0.2.19:** `cargo deny check` failed on the advisories of
+  `serde_json` 1.0.154 (RUSTSEC-2026-0649, -0650, -0659) and on the yanked
+  `serde` 1.0.229.
+
 ## [0.2.3] - 2026-11-27
 
 A release of the build and release pipeline; the library code is unchanged.
@@ -394,7 +432,8 @@ Node loader the current napi-rs CLI generates.
   `DETERMINISM.md`, `TEMPLATES.md`, `Cookbook.md`, per-binding READMEs, and
   measured `BENCHMARKS.md` figures.
 
-[Unreleased]: https://github.com/wickra-lib/wickra-compile/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/wickra-lib/wickra-compile/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/wickra-lib/wickra-compile/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/wickra-lib/wickra-compile/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/wickra-lib/wickra-compile/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/wickra-lib/wickra-compile/compare/v0.2.0...v0.2.1

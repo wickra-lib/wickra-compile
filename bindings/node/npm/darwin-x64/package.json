@@ -1,6 +1,6 @@
 {
   "name": "wickra-compile-darwin-x64",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Native binding for wickra-compile (darwin-x64). Installed automatically as an optional dependency of wickra-compile on matching platforms.",
   "main": "wickra-compile.darwin-x64.node",
   "files": [
@@ -22,5 +22,5 @@
     "type": "git",
     "url": "https://github.com/wickra-lib/wickra-compile"
   },
-  "homepage": "https://github.com/wickra-lib/wickra-compile"
+  "homepage": "https://compile.wickra.org"
 }

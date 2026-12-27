@@ -7,7 +7,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Compiles a Wickra strategy spec into a standalone deployable and a
+ * Turns a Wickra strategy spec into a ready-to-build Rust project and a
  * deterministic manifest, driven by JSON commands over the Wickra C ABI
  * (FFM/Panama). Construct one, drive it with command JSON ({@code compile},
  * {@code targets}, {@code version}, {@code artifact_bytes}, {@code reset}) and

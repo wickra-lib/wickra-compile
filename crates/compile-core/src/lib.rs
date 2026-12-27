@@ -1,7 +1,8 @@
 //! Codegen core for `wickra-compile`.
 //!
-//! Turn a [`CompileSpec`] — a strategy spec plus a target — into a standalone,
-//! deployable Rust project, and produce a **deterministic manifest** describing
+//! Turn a [`CompileSpec`] — a strategy spec plus a target — into a Rust project
+//! with that spec built in, ready to build. The generated code hands the spec back;
+//! it does not run the strategy yet. Alongside comes a **deterministic manifest** describing
 //! it. The manifest (file hashes + spec hash + project hash) is byte-identical
 //! across every language binding and across repeated runs of the same spec,
 //! because only this Rust core ever hashes anything; the bindings pass the

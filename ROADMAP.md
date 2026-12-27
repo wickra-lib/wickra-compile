@@ -1,17 +1,22 @@
 # Roadmap
 
-Wickra Compile is early (0.1.0, unreleased). Direction, not a promise.
+Wickra Compile is released and pre-1.0. Direction, not a promise.
 
-## 0.1.0 — first release
+## Shipped
 
 - The codegen core: `CompileSpec` → validated, canonical, deterministic manifest.
-- Three targets: `wasm` (module), `binary` (self-contained executable), `no_std`
-  (bare-metal artifact for an MCU allowlist).
+- Three targets: `wasm` (module), `binary` (native executable), `no_std` (static
+  library for an MCU allowlist). Each has the spec built in and hands it back.
 - The `wickra-compile` CLI (generate / build / manifest).
 - Ten language bindings over the C ABI hub, all returning the byte-identical
   manifest.
 - The golden harness: one `CompileSpec` → one manifest, replayed across every
   binding.
+
+## Next
+
+- **Run the strategy in the generated project.** Today it carries the spec and returns
+  it; it neither takes prices nor computes a signal.
 
 ## Later
 

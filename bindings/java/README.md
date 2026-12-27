@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — compile a strategy spec into a standalone deployable" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — turn a strategy spec into a ready-to-build project" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/ci.svg)](https://github.com/wickra-lib/wickra-compile/actions/workflows/ci.yml)
@@ -11,20 +11,16 @@
 
 ---
 
-**Part of the [Wickra ecosystem](#ecosystem): — for Java. `org.wickra:wickra-compile` — prebuilt native library inside the jar, no JNI, no system dependencies.**
+**Turn a strategy spec into a project of its own — for Java. `org.wickra:wickra-compile` on Maven Central.**
 
-JVM bindings for the Wickra strategy compiler over its C ABI hub via the Foreign
-Function & Memory API (FFM / Panama). A `Compiler` is driven over a JSON
-boundary, so the manifest it produces is byte-identical to every other Wickra
-Compile binding.
+What comes out is Rust, not Java: a small project for WASM, a server or a
+microcontroller that contains one strategy as data and can return it, but not run it
+yet. The JVM side only sends the spec and receives the manifest, or the bytes of what
+was built.
 
 ## Requirements
 
-- JDK 22+ (the FFM API is stable as of JDK 22).
-- The native C ABI library, built by `cargo build -p wickra-compile-c` into the
-  workspace `target/debug/` directory (the Maven build reads `native.lib.dir`).
-
-Run with native access enabled:
+JDK 22 or newer, started with:
 
 ```bash
 java --enable-native-access=ALL-UNNAMED ...
@@ -38,18 +34,18 @@ Maven:
 <dependency>
   <groupId>org.wickra</groupId>
   <artifactId>wickra-compile</artifactId>
-  <version>0.2.3</version>
+  <version>0.2.4</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("org.wickra:wickra-compile:0.2.3")
+implementation("org.wickra:wickra-compile:0.2.4")
 ```
 
-The native library ships prebuilt per platform inside the jar and is
-extracted automatically on first use. There is nothing to compile.
+Working on this repository, `cargo build -p wickra-compile-c` puts a compiler of your
+own into `target/debug/`, where the Maven build takes it from.
 
 ## Quick start
 
@@ -71,46 +67,29 @@ try (Compiler compiler = new Compiler()) {
 
 ### Surface
 
-- **`new Compiler()`** — construct a compiler handle (`AutoCloseable`).
-- **`command(String cmdJson) -> String`** — apply a command envelope
-  (`{"cmd":"...", ...}`) and return the response JSON. Commands: `compile`,
-  `targets`, `version`, `artifact_bytes`, `reset`.
-- **`artifactBytes(String path) -> byte[]`** — read the raw bytes of a file
-  through the C ABI byte reader.
-- **`Compiler.version() -> String`** — the crate version.
+Two methods do the work. `command(String)` compiles, lists the `targets` or resets;
+`artifactBytes(String)` hands you the finished `.wasm` or binary as a `byte[]`, ready
+for an HTTP response. Close the `Compiler` when you are done.
 
-A malformed command, an unknown command name, or an invalid spec is reported
-in-band as `{"ok":false,"error":...}` (the response JSON), not as an exception.
+Whether it worked stands in the answer: `"ok":false` with an `error` for a spec that
+is refused, and no exception is thrown for it.
 
 ### Determinism
 
-The whole compiler lives once in the Rust core; this binding forwards its JSON
-verbatim, so a given spec produces the byte-identical manifest here and in every
-other binding — the exact cross-language golden invariant.
+Two JVMs that compile the same spec get the same manifest, file hashes included. The
+finished binary may still differ; that depends on `cargo` and its toolchain.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of the Java Foreign Function & Memory API over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-compile/blob/main/BENCHMARKS.md).
+The compiler needs 43 µs for a WASM project and 46 to describe one without
+materialising its files. For throughput the `cargo build` is what counts
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-compile/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-compile>
-- **Docs** (guides, spec reference, cookbook): <https://compile.wickra.org>
-- **Runnable example:** [`examples/java/`](https://github.com/wickra-lib/wickra-compile/tree/main/examples/java)
-
-- The main project: <https://github.com/wickra-lib/wickra-compile>
-- Documentation: <https://wickra.org>
-
-Wickra Compile ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Java API page:** <https://compile.wickra.org/api/java>
+- **Example:** [`examples/java/Compile.java`](https://github.com/wickra-lib/wickra-compile/blob/main/examples/java/Compile.java)
+- **What exactly is hashed:** [DETERMINISM.md](https://github.com/wickra-lib/wickra-compile/blob/main/docs/DETERMINISM.md)
 
 ## Security
 

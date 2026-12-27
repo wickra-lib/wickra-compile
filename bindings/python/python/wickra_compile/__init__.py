@@ -1,4 +1,4 @@
-"""Wickra Compile — compile a strategy spec into a standalone deployable.
+"""Wickra Compile — turn a strategy spec into a ready-to-build Rust project.
 
 Construct a :class:`Compiler`, drive it with command JSONs (``compile``,
 ``targets``, ``version``, ``artifact_bytes``, ``reset``), and read back the

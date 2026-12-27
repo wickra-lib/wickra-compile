@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — compile a strategy spec into a standalone deployable" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — turn a strategy spec into a ready-to-build project" width="100%"></a>
 </p>
 
 [![Built on Wickra](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/built-on.svg)](https://github.com/wickra-lib/wickra)
@@ -17,7 +17,7 @@
 [![R-universe](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/r-universe.svg)](https://wickra-lib.r-universe.dev)
 [![License: MIT OR Apache-2.0](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/license.svg)](#license)
 [![OpenSSF Scorecard](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/scorecard.svg)](https://scorecard.dev/viewer/?uri=github.com/wickra-lib/wickra-compile)
-[![OpenSSF Best Practices](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/best-practices.svg)](https://www.bestpractices.dev)
+[![OpenSSF Best Practices](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/best-practices.svg)](https://www.bestpractices.dev/projects/18852)
 [![Build provenance](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/provenance.svg)](https://github.com/wickra-lib/wickra-compile/attestations)
 [![Docs](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/docs.svg)](https://compile.wickra.org)
 [![Verified across 10 languages](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile/verified.svg)](golden/)
@@ -25,18 +25,17 @@
 
 ---
 
-**Compile a strategy spec into a standalone deployable: a WASM module, a
-self-contained binary, or a `no_std` artifact for microcontrollers. Write once
-as data, deploy anywhere.**
+**Turn a strategy spec into a Rust project that is ready to build — for WebAssembly,
+as a native program, or as a `no_std` library for a microcontroller — with the
+validated spec built in.**
 
-> **▶ Live demos:** the backtester compiled to WebAssembly, an equity curve building bar by bar — **[backtest-live.wickra.org](https://backtest-live.wickra.org)**;
-> one StrategySpec side by side in Python, Rust, JS and Go — **[playground.wickra.org](https://playground.wickra.org)**;
-> all 515 indicators of the core over a real Binance feed — **[live.wickra.org](https://live.wickra.org)**. Zero backend, all of them.
+It takes the [`StrategySpec`](https://github.com/wickra-lib/wickra-backtest/blob/main/docs/STRATEGY_SPEC.md)
+that `wickra-backtest` runs, checks it, and writes the project around it. What the
+generated code does today is hand the spec back, from inside the module, the program or
+the library. It does not run the strategy yet; that is the first open item on the
+[roadmap](ROADMAP.md).
 
-**Part of the [Wickra ecosystem](#ecosystem):** the same data-driven core and ten-language binding surface also power [wickra-exchange](https://github.com/wickra-lib/wickra-exchange), [wickra-backtest](https://github.com/wickra-lib/wickra-backtest), [wickra-terminal](https://github.com/wickra-lib/wickra-terminal) and 20 more — see [the full list](https://github.com/wickra-lib).
-same [`StrategySpec`](https://github.com/wickra-lib/wickra-backtest) that
-`wickra-backtest` runs and emits a self-contained project that embeds the spec
-and calls the Wickra engine — no interpreter, no runtime spec parsing.
+Each language's calls are on **[compile.wickra.org](https://compile.wickra.org)**, the indicators a spec can name on [docs.wickra.org](https://docs.wickra.org/Indicators-Overview).
 
 Wickra Compile is the **output** side of strategy authoring: instead of wrestling
 a Pine-like input language, you write your strategy as a `StrategySpec` (data),
@@ -55,9 +54,8 @@ cargo run -p wickra-compile -- --spec golden/specs/sma_cross.json --dry-run --ou
 
 ## Status
 
-**0.2.3 — the current release.** The codegen core, the reference CLI, the
-ten-language binding surface, the golden corpus and the full CI matrix are in
-place.
+**0.2.4 — the current release.** WASM, native and `no_std` projects are generated
+and, for wasm32 and thumbv7em, built every night.
 
 ## Documentation
 
@@ -105,10 +103,8 @@ wickra-compile --spec golden/specs/sma_cross.json --target wasm --opt size
 
 ## Use in any language
 
-The same handle + `command_json` + `version` surface ships for Rust, Python,
-Node.js, WASM, and — over a C ABI hub — C, C++, C#, Go, Java and R. Each binding
-passes the command string through verbatim, so the manifest they return is
-identical.
+A build service in Go, a notebook in Python and a page in the browser can all ask
+the compiler for a project; they send it the same `compile` command:
 
 ```python
 import json
@@ -119,7 +115,9 @@ out = json.loads(Compiler().command(f'{{"cmd":"compile","dry_run":true,"spec":{s
 print(out["manifest"]["project_hash"])  # identical in every binding
 ```
 
-See [`examples/`](examples/) for the same program in all ten languages.
+With `"dry_run":false` the native packages also run `cargo`; the WebAssembly one
+cannot. [`examples/`](examples/) has this program for Rust, C, C++, C#, Go, Java,
+JavaScript and R as well.
 
 ## Project layout
 
@@ -142,9 +140,9 @@ cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo run -p wickra-compile -- --spec golden/specs/sma_cross.json --manifest
 ```
 
-Each binding builds from its own directory — see the per-binding READMEs under
-`bindings/`. The operating-mode test builds the generated `no_std` project for
-real, so `rustup target add thumbv7em-none-eabihf` before `cargo test`.
+The operating-mode test builds the generated `no_std` project for real, so run
+`rustup target add thumbv7em-none-eabihf` before `cargo test`. The language packages
+are built separately, as their READMEs under `bindings/` describe.
 
 ## Testing
 
@@ -158,16 +156,12 @@ Run the suites with the commands in
   which has no dependencies and compiles in seconds). The golden fixtures in
   `golden/` are the anchor: every spec must produce the same manifest bytes
   here as in every binding.
-- **Every binding** asserts the *same* golden manifest and the same
-  operating-mode equivalence (the WASM build, which carries no toolchain,
-  checks key-order independence instead of a real build). That is the whole
-  cross-language claim, so it is checked the same way in each one rather than
-  approximated per language: Python with pytest (and a plain runner on 3.9),
-  Node with `node --test`, WASM through the nodejs build, C and C++ through
-  `ctest`, C# with `dotnet test`, Go with `go test`, Java with JUnit, and R
-  with the shipped `tests/smoke.R` plus the repository's `run_tests.R`.
-- **Examples** — every example under `examples/` runs in CI and is held to the
-  version and the `project_hash` it prints.
+- **Every binding** compares its manifests with `golden/expected/` and builds the
+  `no_std` project once, to see that the dry run told the truth. The WASM package
+  has no toolchain to do that with; it checks instead that the key order of a spec
+  does not matter.
+- **Examples** — CI runs nine of them and compares the `project_hash` each prints;
+  of the browser page it checks the script.
 - **Real builds** — the nightly build-targets job cross-compiles a generated
   project per target family (wasm32, thumbv7em) with the CLI.
 - **Fuzz** — `fuzz/` holds libFuzzer targets over spec and target parsing, the
@@ -175,57 +169,37 @@ Run the suites with the commands in
 
 ## Requirements
 
-- **Rust 1.86+** — the workspace MSRV; the Node binding needs **Rust 1.88**.
-  Building a generated artifact additionally needs its target toolchain
-  (`wasm32-unknown-unknown` for WASM, a `thumbv*` target for `no_std`).
-- **Python 3.9+** — the Python binding.
-- **Node 22+** — the Node binding.
-- **Go 1.23+** — the Go binding.
-- **Java 22+** — the Java binding.
-- **R 4.1+** — the R package.
-- **.NET 8+** — the C# binding.
-- A **C11 / C++17** compiler with CMake 3.15+ for the C and C++ examples.
-
-See each `bindings/<lang>/README.md` for the per-language build and install.
+| To | You need |
+|----|----------|
+| generate a project | the CLI or a package: Python 3.9, Node.js 22, .NET 8, Go 1.23, Java 22 or R 4.1, or later |
+| build it afterwards | `cargo` and the project's target: `wasm32-unknown-unknown`, a `thumbv*` one, or your own machine |
+| build this repository | Rust 1.86, 1.88 for the Node addon |
+| build the C and C++ examples | a C11 / C++17 compiler, CMake 3.15 |
 
 ## Benchmarks
 
-Codegen is pure data templating and hashing — tens of microseconds, no
-compilation. See [BENCHMARKS.md](BENCHMARKS.md); reproduce with
-`cargo bench -p compile-bench`.
+Generating a whole project takes about 43 µs for WASM, 42 for a native binary and 47
+for `no_std`: it fills templates and hashes them. What you wait for is the
+`cargo build` afterwards, which depends on your toolchain and is not in these
+figures. [BENCHMARKS.md](BENCHMARKS.md) splits them up;
+`cargo bench -p compile-bench` measures them again.
 
 ## Ecosystem
 
-Part of the [Wickra](https://github.com/wickra-lib/wickra) family — each one a
-data-driven core with a CLI and the same ten-language binding surface:
+Before you compile a strategy you will want to know what it does, and that is another
+repository's work:
 
-- [**wickra**](https://github.com/wickra-lib/wickra) — main library (Rust core + Python / Node.js / WASM bindings + a C ABI for C / C++ / C# / Go / Java / R)
-- [**wickra-playground**](https://github.com/wickra-lib/wickra-playground) — a polyglot strategy playground: one StrategySpec live side by side in Python, Rust, JS and Go, entirely in the browser
-- [**wickra-exchange**](https://github.com/wickra-lib/wickra-exchange) — unified market-data + execution across ten crypto exchanges
-- [**wickra-backtest**](https://github.com/wickra-lib/wickra-backtest) — event-driven backtester over the Wickra core
-- [**wickra-terminal**](https://github.com/wickra-lib/wickra-terminal) — the trading terminal: a TUI and a browser renderer over the stack
-- [**wickra-screener**](https://github.com/wickra-lib/wickra-screener) — parallel multi-symbol screening over 495 streaming indicators
-- [**wickra-xray**](https://github.com/wickra-lib/wickra-xray) — market-microstructure explorer: footprint, order-book heatmap, liquidation map, funding/OI divergence
-- [**wickra-copilot**](https://github.com/wickra-lib/wickra-copilot) — local market copilot grounded in real order-book, liquidation and funding microstructure
-- [**wickra-shazam**](https://github.com/wickra-lib/wickra-shazam) — match an asset's current microstructure fingerprint against its entire history
-- [**wickra-benchmark**](https://github.com/wickra-lib/wickra-benchmark) — reproducible, golden-verified benchmark suite — recompute any (strategy, dataset, report) in ten languages and confirm it byte-for-byte
-- [**wickra-strategy-ci**](https://github.com/wickra-lib/wickra-strategy-ci) — Jest for trading strategies: golden-pin the report, catch regressions in CI, property-test against fuzzed data
-- [**wickra-verify**](https://github.com/wickra-lib/wickra-verify) — confirm or refute a claimed backtest report against its strategy and data, in ten languages
-- [**wickra-proof**](https://github.com/wickra-lib/wickra-proof) — Proof-of-Backtest: deterministic (spec, data) → report + blake3 hash, recomputable byte-for-byte in ten languages
-- [**wickra-zk**](https://github.com/wickra-lib/wickra-zk) — prove a backtest zero-knowledge — on-chain-verifiable performance without revealing the data or the strategy
-- [**wickra-impact**](https://github.com/wickra-lib/wickra-impact) — the backtester that knows you would have moved the market: agent-based fills on the real historical L2 order book
-- [**wickra-darwin**](https://github.com/wickra-lib/wickra-darwin) — evolutionary strategy search at millions of backtests per second, mutating and crossing JSON specs across the 495-indicator space
-- [**wickra-gym**](https://github.com/wickra-lib/wickra-gym) — a Gymnasium-compatible, microstructure-aware backtest environment with O(1) steps for deterministic RL rollouts
-- [**wickra-feature-store**](https://github.com/wickra-lib/wickra-feature-store) — OHLCV and microstructure streams into ML-ready feature matrices over 495 O(1) streaming indicators
-- [**wickra-genome**](https://github.com/wickra-lib/wickra-genome) — a vector database of the whole market: every asset a 495-dim live vector, for similarity search, clustering and anomaly detection
-- [**wickra-timemachine**](https://github.com/wickra-lib/wickra-timemachine) — scrub the whole market like a video — every symbol, full order book, rewound to any moment via deterministic re-fold
-- [**wickra-synth**](https://github.com/wickra-lib/wickra-synth) — deterministic synthetic market microstructure: OHLCV, order book, trades and funding from a single seed
-- [**wickra-radar**](https://github.com/wickra-lib/wickra-radar) — a liquidation-cascade early-warning radar over open interest, funding, order-book and liquidation events
-- [**wickra-embed**](https://github.com/wickra-lib/wickra-embed) — allocation-free, `no_std` streaming indicators for bare-metal and HFT, byte-for-byte identical to the core
-- [**wickra-pico**](https://github.com/wickra-lib/wickra-pico) — the O(1) indicator core running bare-metal on a $5 Raspberry Pi Pico — the LED blinks on the EMA cross
+- [**wickra-backtest**](https://github.com/wickra-lib/wickra-backtest) — runs the same
+  `StrategySpec` over history. The spec you compile is checked against its types, and
+  a generated WASM or native project lists it as a dependency.
+- [**wickra-darwin**](https://github.com/wickra-lib/wickra-darwin) — finds such a spec
+  by evolution, if you do not have one yet.
+- [**wickra-embed**](https://github.com/wickra-lib/wickra-embed) and
+  [**wickra-pico**](https://github.com/wickra-lib/wickra-pico) — the way to a
+  microcontroller by hand: indicators without an allocator, and firmware that uses
+  them.
 
-Docs at [docs.wickra.org](https://docs.wickra.org); the marketing site and
-in-browser demo at [wickra.org](https://wickra.org).
+There is more at [github.com/wickra-lib](https://github.com/wickra-lib).
 
 ## Contributing
 

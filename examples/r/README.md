@@ -1,11 +1,13 @@
 # Wickra Compile examples — R
 
-Runnable R examples for the [Wickra Compile R binding](../../bindings/r). The package compiles a thin
-`.Call` glue layer against the C ABI library, so build the library and install
-the package first (the CI examples job does exactly this):
+`compile.R` writes a spec with `paste0`, compiles it and prints the whole manifest.
+Install `wickracompile` from r-universe, or the [binding](../../bindings/r) next door
+with a compiler of your own:
 
 ```bash
 cargo build -p wickra-compile-c --release
+export WKCOMPILE_INC="$PWD/bindings/c/include" WKCOMPILE_LIB="$PWD/target/release"
+export LD_LIBRARY_PATH="$WKCOMPILE_LIB:$LD_LIBRARY_PATH"
 R CMD INSTALL bindings/r
 ```
 
@@ -19,4 +21,4 @@ Rscript examples/r/compile.R
 
 | Example | What it does |
 |---------|--------------|
-| `compile.R` | A runnable R example: compile a strategy spec (dry run) through the binding. |
+| `compile.R` | A dry run for WASM. To write and build the project, set `"dry_run":false`; that needs `cargo`. |

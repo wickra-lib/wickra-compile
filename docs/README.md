@@ -1,26 +1,19 @@
 # Documentation
 
-The reference documentation for Wickra Compile lives at
-**[compile.wickra.org](https://compile.wickra.org)** — quickstarts, the API
-surface for every binding, and the guides.
+From the spec you write to the files that come out:
 
-What stays here, beside the code, is the material that only makes sense next to
-the implementation and has to change in the same commit as it:
-
-- [`ARCHITECTURE.md`](ARCHITECTURE.md)
-- [`COMPILESPEC.md`](COMPILESPEC.md)
-- [`Cookbook.md`](Cookbook.md)
-- [`DETERMINISM.md`](DETERMINISM.md)
-- [`TARGETS.md`](TARGETS.md)
-- [`TEMPLATES.md`](TEMPLATES.md)
-
-The per-binding READMEs under `bindings/` describe each package as its registry
-page shows it.
+| Page | Stage |
+|------|-------|
+| [COMPILESPEC.md](COMPILESPEC.md) | The input: strategy, target, crate name, optimisation |
+| [TARGETS.md](TARGETS.md) | WASM, native and `no_std`, and the microcontrollers allowed |
+| [TEMPLATES.md](TEMPLATES.md) | The project that is generated, file by file |
+| [DETERMINISM.md](DETERMINISM.md) | What the manifest's hashes cover, and what a compiled binary cannot promise |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Where in the code each stage lives |
+| [Cookbook.md](Cookbook.md) | Whole runs, from a spec to a generated project |
 
 ## Editing the docs
 
-The documentation site is a separate git repository at
-`https://github.com/wickra-lib/wickra-compile-site`. Open a pull request there to
-propose changes; the site is built with VitePress and deploys to
-`compile.wickra.org`. The files in this directory change in the same commit as
-the code they describe.
+Touching a template changes the hash of every project made from it: such a pull
+request re-blesses `golden/expected/` and updates `TEMPLATES.md`. The pages of
+[compile.wickra.org](https://compile.wickra.org) are kept in
+[wickra-compile-site](https://github.com/wickra-lib/wickra-compile-site).

@@ -1,6 +1,6 @@
 [package]
 name = "wickra-compile-node"
-description = "Node.js bindings for wickra-compile: compile a strategy spec into a standalone deployable."
+description = "Node.js bindings for wickra-compile: turn a strategy spec into a ready-to-build Rust project."
 version.workspace = true
 edition.workspace = true
 # napi-build requires Rust >= 1.88 (newer than the workspace 1.86 minimum).
