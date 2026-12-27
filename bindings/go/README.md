@@ -11,47 +11,29 @@
 
 ---
 
-**Part of the [Wickra ecosystem](#ecosystem): — for Go. `go get github.com/wickra-lib/wickra-compile-go` — over the C ABI via cgo, prebuilt library bundled in the module.**
+**Turn a strategy spec into a project of its own — for Go. `go get github.com/wickra-lib/wickra-compile-go`.**
 
-Go bindings for the Wickra strategy compiler over its C ABI hub via cgo. A
-`Compiler` is driven over a JSON boundary, so the manifest it produces is
-byte-identical to every other Wickra Compile binding.
+For a deployment service written in Go: it takes a strategy as JSON, returns a Rust
+project that runs only this strategy, and can call `cargo` to finish it.
 
 ## Install
 
-Use the published **`wickra-compile-go`** module, which bundles the prebuilt C ABI
-library for every platform, so `go get` + `go build` works with no extra steps
-(a C compiler is still required, as the binding uses cgo):
-
 ```bash
 go get github.com/wickra-lib/wickra-compile-go
+# cgo and a C compiler; the strategy compiler lies compiled in the module.
+# Windows looks for wickra_compile.dll beside your program and on PATH.
+# To build the generated projects as well, the machine needs cargo.
 ```
-
-`wickra-compile-go` is generated from this directory by the release pipeline: it mirrors
-the Go sources, the vendored C ABI header (`include/wickra_compile.h`) and the prebuilt
-libraries under `lib/<goos>_<goarch>/`. On Linux/macOS the library path is baked
-in via rpath; on Windows the DLL must be discoverable at run time (next to the
-executable or on `PATH`).
-
-The prebuilt C ABI library is staged per platform under `lib/<goos>_<goarch>/`
-and the header is vendored under `include/`. For a local build, copy the library
-built by `cargo build -p wickra-compile-c --release` into the matching
-`lib/<goos>_<goarch>/` directory (on Windows, ensure that directory is on `PATH`
-when running tests).
 
 ### Building from this repository (contributors)
 
-This `bindings/go` directory is the development source. To build it directly,
-compile the C ABI and stage the library into the per-platform directory cgo
-links against:
-
 ```bash
 cargo build -p wickra-compile-c --release
-mkdir -p bindings/go/lib/linux_amd64
+mkdir -p bindings/go/lib/linux_amd64            # one directory per GOOS_GOARCH
 cp target/release/libwickra_compile.so bindings/go/lib/linux_amd64/
+rustup target add thumbv7em-none-eabihf         # the tests build a no_std project
+cd bindings/go && go test ./...
 ```
-
-Then, with the library on the loader path, run `go test ./...` from this directory.
 
 ## Quick start
 
@@ -88,39 +70,25 @@ func main() {
   bytes of a file through the C ABI byte reader.
 - **`Version() string`** — the crate version.
 
-A malformed command, an unknown command name, or an invalid spec is reported
-in-band as `{"ok":false,"error":...}` (the response JSON), not as a Go error.
+`err` is nil for a spec that does not compile; the reason stands in the JSON, beside
+`"ok":false`.
 
 ### Determinism
 
-The whole compiler lives once in the Rust core; this binding forwards its JSON
-verbatim, so a given spec produces the byte-identical manifest here and in every
-other binding — the exact cross-language golden invariant.
+The order of the keys in your Go map does not matter: the spec is brought into
+canonical form before it is hashed. Same strategy and target, same `project_hash`.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of cgo over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
+A `compile` with `dry_run` is about 45 µs of work, cheap enough to run for every
+request. Without `dry_run` it lasts as long as `cargo build` does. Details:
 [BENCHMARKS.md](https://github.com/wickra-lib/wickra-compile/blob/main/BENCHMARKS.md).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-compile>
-- **Docs** (guides, spec reference, cookbook): <https://compile.wickra.org>
 - **Go API page:** <https://compile.wickra.org/api/go>
-- **Runnable example:** [`examples/go/`](https://github.com/wickra-lib/wickra-compile/tree/main/examples/go)
-
-- The main project: <https://github.com/wickra-lib/wickra-compile>
-- Documentation: <https://wickra.org>
-
-Wickra Compile ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Example:** [`examples/go/compile.go`](https://github.com/wickra-lib/wickra-compile/blob/main/examples/go/compile.go)
+- **What lands on disk:** [TEMPLATES.md](https://github.com/wickra-lib/wickra-compile/blob/main/docs/TEMPLATES.md)
 
 ## Security
 

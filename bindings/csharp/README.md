@@ -11,23 +11,19 @@
 
 ---
 
-**Part of the [Wickra ecosystem](#ecosystem): — for C#. `dotnet add package Wickra.Compile` — prebuilt native library, no system dependencies.**
+**Turn a strategy spec into a project of its own — for C#. `dotnet add package Wickra.Compile`.**
 
-C# / .NET bindings for the Wickra strategy compiler over its C ABI hub. A
-`Compiler` is driven over a JSON boundary, so the manifest it produces is
-byte-identical to every other Wickra Compile binding.
+Generate from .NET what you deploy elsewhere: a WebAssembly module, a native program
+or firmware that runs one strategy and nothing else. `Compiler` returns the list of
+files with their hashes, and writes and builds them if you ask it to.
 
 ## Install
 
 ```bash
-dotnet add package Wickra.Compile
+dotnet add package Wickra.Compile     # .NET 8 or later
 ```
 
-The native library ships prebuilt per platform under `runtimes/<rid>/native/`,
-selected automatically. There is nothing to compile. Targets .NET 8 and later.
-
-The native C ABI library is loaded through a `DllImportResolver`. For a local
-build, run `cargo build -p wickra-compile-c --release` and the test project copies the
+To try a compiler you built yourself, run `cargo build -p wickra-compile-c --release` and the test project copies the
 library from `target/release` next to the assembly (see the `<Content>` items in
 `WickraCompile.Tests`).
 
@@ -52,46 +48,30 @@ Console.WriteLine(response); // response JSON, including manifest.project_hash
 
 ### Surface
 
-- **`new Compiler()`** — construct a compiler handle; it is `IDisposable`, so
-  wrap it in `using`.
-- **`string Command(string cmdJson)`** — apply a command envelope
-  (`{"cmd":"...", ...}`) and return the response JSON. Commands: `compile`,
-  `targets`, `version`, `artifact_bytes`, `reset`.
-- **`static string Version()`** — the crate version.
+`Compiler` is `IDisposable`. Its `Command(string)` understands `compile`, `targets`
+(what can be compiled for), `artifact_bytes`, `reset` and `version`; the static
+`Compiler.Version()` needs no instance.
 
-A malformed command, an unknown command name, or an invalid spec is reported
-in-band as `{"ok":false,"error":...}` (the response JSON), not as an exception.
+A spec the compiler cannot use does not throw. Check the answer for `"ok":false`
+before you read `manifest` from it.
 
 ### Determinism
 
-The whole compiler lives once in the Rust core; this binding forwards its JSON
-verbatim, so a given spec produces the byte-identical manifest here and in every
-other binding — the exact cross-language golden invariant.
+Keep the `project_hash` of what you deployed: generating the same spec again, on
+another machine or from the CLI, has to give that hash, and a different one means
+that spec, target or compiler version changed.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of `[LibraryImport]` P/Invoke over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-compile/blob/main/BENCHMARKS.md).
+Generating a native project takes some 42 µs, of which about 13 go into the hash of
+the spec and 10 into that of the files. `cargo` afterwards takes seconds to minutes
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-compile/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-compile>
-- **Docs** (guides, spec reference, cookbook): <https://compile.wickra.org>
 - **C# API page:** <https://compile.wickra.org/api/csharp>
-- **Runnable example:** [`examples/csharp/`](https://github.com/wickra-lib/wickra-compile/tree/main/examples/csharp)
-
-- The main project: <https://github.com/wickra-lib/wickra-compile>
-- Documentation: <https://wickra.org>
-
-Wickra Compile ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Example:** [`examples/csharp/Compile/Program.cs`](https://github.com/wickra-lib/wickra-compile/blob/main/examples/csharp/Compile/Program.cs)
+- **All fields of a spec:** [COMPILESPEC.md](https://github.com/wickra-lib/wickra-compile/blob/main/docs/COMPILESPEC.md)
 
 ## Security
 

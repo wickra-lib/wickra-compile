@@ -11,7 +11,7 @@
 
 ---
 
-**Part of the [Wickra ecosystem](#ecosystem): — for Python. `pip install wickra-compile` — prebuilt wheels for Linux, macOS and Windows, nothing to compile.**
+**Turn a strategy spec into a project of its own — for Python. `pip install wickra-compile`.**
 
 Python bindings for [`wickra-compile`](https://github.com/wickra-lib/wickra-compile):
 compile a Wickra strategy spec into a standalone deployable (a WASM module, a
@@ -24,11 +24,8 @@ manifest** — byte-identical to every other language binding.
 pip install wickra-compile
 ```
 
-Pre-built wheels ship for Linux, macOS and Windows — there is nothing to
-compile and no C library to track down.
-
-Built with [maturin](https://www.maturin.rs/) and [PyO3](https://pyo3.rs/)
-(abi3, Python 3.9+).
+CPython 3.9 or newer. Python is not needed where the generated project runs, and
+neither is this package.
 
 ## Quick start
 
@@ -58,25 +55,15 @@ needs no toolchain; `dry_run: false` invokes `cargo`.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of PyO3, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-compile/blob/main/BENCHMARKS.md).
+Hashing a spec takes about 13 µs and generating the project 43, so a script can
+describe thousands of variants of a strategy in a second and build only the one it
+keeps. Table: [BENCHMARKS.md](https://github.com/wickra-lib/wickra-compile/blob/main/BENCHMARKS.md).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-compile>
-- **Docs** (guides, spec reference, cookbook): <https://compile.wickra.org>
 - **Python API page:** <https://compile.wickra.org/api/python>
-- **Runnable example:** [`examples/python/`](https://github.com/wickra-lib/wickra-compile/tree/main/examples/python)
-
-Wickra Compile ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Example:** [`examples/python/compile.py`](https://github.com/wickra-lib/wickra-compile/blob/main/examples/python/compile.py)
+- **The two halves of the dict:** `strategy` follows [STRATEGY_SPEC.md](https://github.com/wickra-lib/wickra-backtest/blob/main/docs/STRATEGY_SPEC.md) of wickra-backtest, the rest [COMPILESPEC.md](https://github.com/wickra-lib/wickra-compile/blob/main/docs/COMPILESPEC.md)
 
 ## Security
 

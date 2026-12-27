@@ -1,7 +1,8 @@
 # Wickra Compile examples — Go
 
-Runnable Go examples for the [Wickra Compile Go binding](../../bindings/go). The binding links against the
-prebuilt C ABI library, so build and stage it once before running anything:
+`compile.go` decodes the compiler's answer into a struct and prints what the project
+would consist of. It imports [`bindings/go`](../../bindings/go) from this checkout;
+put the compiler you built beside it first, here for Linux x86-64:
 
 ```bash
 cargo build -p wickra-compile-c --release
@@ -11,8 +12,6 @@ cp target/release/libwickra_compile.so bindings/go/lib/linux_amd64/
 
 ## Run
 
-As the CI examples job runs it, from the repository root:
-
 ```bash
 cd examples/go && go run .
 ```
@@ -21,4 +20,4 @@ cd examples/go && go run .
 
 | Example | What it does |
 |---------|--------------|
-| `compile.go` | A runnable Go example: compile a strategy spec (dry run) and print its deterministic manifest. |
+| `compile.go` | Crate name, file count and `project_hash` of an SMA(10) / SMA(30) cross for WASM. |

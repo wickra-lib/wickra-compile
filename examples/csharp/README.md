@@ -1,15 +1,14 @@
 # Wickra Compile examples — C#
 
-Runnable C# examples for the [Wickra Compile C# binding](../../bindings/csharp). The binding consumes the C ABI
-library through P/Invoke, so build it once before running anything:
+`Compile/Program.cs` keeps its spec in a raw string literal, compiles it with the
+[C# binding](../../bindings/csharp) and reads crate name, number of files and
+`project_hash` from the manifest.
 
 ```bash
 cargo build -p wickra-compile-c --release
 ```
 
 ## Run
-
-As the CI examples job runs it, from the repository root:
 
 ```bash
 dotnet run --project examples/csharp/Compile
@@ -19,4 +18,4 @@ dotnet run --project examples/csharp/Compile
 
 | Example | What it does |
 |---------|--------------|
-| `Compile/Program.cs` | A runnable C# example: compile a strategy spec (dry run) and print its deterministic manifest. |
+| `Compile/Program.cs` | A dry run: four lines on the console, nothing on disk. CI compares the hash with the other languages'. |

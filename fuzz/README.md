@@ -1,17 +1,15 @@
 # Fuzzing Wickra Compile
 
-[`cargo-fuzz`](https://rust-fuzz.github.io/book/cargo-fuzz.html) harnesses for the parsing and stateful entry points of Wickra Compile. Fuzzing requires a nightly Rust toolchain; CI runs every target for 30 seconds on the family's pinned `nightly-2026-07-01`.
+A compiler that writes files from somebody's JSON must never write outside its output
+directory. That, and not crashing, is what these four
+[cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz.html) targets look for.
 
 ## Setup
 
 ```bash
 cargo install cargo-fuzz
-rustup toolchain install nightly-2026-07-01
+rustup toolchain install nightly-2026-07-01    # the compiler CI fuzzes with
 ```
-
-The date is the family's fuzz nightly, pinned in `ci.yml`: a rolling `nightly`
-regressed with a codegen ICE unrelated to this code, so every repository moves
-the date together, on purpose.
 
 ## Targets
 
@@ -32,12 +30,11 @@ cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu codegen
 cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu target_parse
 ```
 
-Each run continues until a crash is found or it is interrupted. A short
-time-boxed smoke run is what CI does:
+These run on until you stop them; with a limit of 30 seconds, as on every pull request:
 
 ```bash
 cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu spec_parse -- -max_total_time=30
 ```
 
-The expectation for every target is that it never panics: malformed or
-adversarial input must surface as an `Err` or an in-band error, never a crash.
+A spec that is no spec has to be refused before a file is generated. A path with `..`
+or a leading `/` in the manifest counts as a finding, even if nothing crashed.
