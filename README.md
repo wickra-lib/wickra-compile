@@ -54,7 +54,7 @@ cargo run -p wickra-compile -- --spec golden/specs/sma_cross.json --dry-run --ou
 
 ## Status
 
-**0.2.3 — the current release.** WASM, native and `no_std` projects are generated
+**0.2.4 — the current release.** WASM, native and `no_std` projects are generated
 and, for wasm32 and thumbv7em, built every night.
 
 ## Documentation

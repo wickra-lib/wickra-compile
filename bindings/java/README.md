@@ -34,14 +34,14 @@ Maven:
 <dependency>
   <groupId>org.wickra</groupId>
   <artifactId>wickra-compile</artifactId>
-  <version>0.2.3</version>
+  <version>0.2.4</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("org.wickra:wickra-compile:0.2.3")
+implementation("org.wickra:wickra-compile:0.2.4")
 ```
 
 Working on this repository, `cargo build -p wickra-compile-c` puts a compiler of your

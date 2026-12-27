@@ -1,7 +1,7 @@
 Package: wickracompile
 Type: Package
 Title: Turn a Wickra Strategy Spec into a Ready-to-Build Project
-Version: 0.2.3
+Version: 0.2.4
 Authors@R: person("kingchenc", role = c("aut", "cre"), email = "support@wickra.org")
 Description: R bindings for wickra-compile over its C ABI hub: a strategy spec
     is turned into a ready-to-build Rust project and a byte-identical manifest -

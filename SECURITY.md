@@ -3,11 +3,11 @@
 ## Supported versions
 
 Security fixes land on `main` and ship in the next release. Only the latest release,
-`0.2.3`, is supported.
+`0.2.4`, is supported.
 
 | Version | Supported |
 |---------|-----------|
-| 0.2.3 (latest) | ✅ |
+| 0.2.4 (latest) | ✅ |
 
 ## Reporting a vulnerability
 

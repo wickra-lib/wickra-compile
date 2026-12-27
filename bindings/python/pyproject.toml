@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "wickra-compile"
-version = "0.2.3"
+version = "0.2.4"
 description = "Turn a Wickra strategy spec into a ready-to-build Rust project (WASM, binary, or no_std) with a deterministic manifest."
 readme = "README.md"
 license = "MIT OR Apache-2.0"
