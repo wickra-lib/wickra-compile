@@ -13,7 +13,7 @@ Security fixes land on `main` and ship in the next release. Only the latest rele
 
 Please report suspected vulnerabilities privately via
 [GitHub Security Advisories](https://github.com/wickra-lib/wickra-compile/security/advisories/new),
-not in public issues. We aim to acknowledge within a few days and to coordinate a
+not in public issues. We acknowledge a report within 5 working days and coordinate a
 fix and disclosure timeline with you.
 
 ## Codegen note (read before running the build step)
