@@ -1124,7 +1124,7 @@ jobs:
           fail_on_unmatched_files: false
           draft: true
           body: |
-            wickra-compile ${{ github.ref_name }} — a deterministic synthetic market-microstructure generator: a JSON GenSpec (master seed, a sequence of trend / range / crash / vol regimes, an order-book and trade-flow microstructure model and an optional funding schedule) folds into a fixed stream of candles, book snapshots, trades and funding samples, replayable byte-for-byte from the seed alone. Native Rust, Python, Node.js, WASM plus a C ABI hub for C, C++, C#, Go, Java, R — every binding produces byte-identical output. Not a crypto-secure RNG; for testing, training and demos only.
+            wickra-compile ${{ github.ref_name }} — compile a strategy spec into a standalone deployable: a WASM module, a self-contained binary or a `no_std` artifact for microcontrollers. It takes the JSON StrategySpec that wickra-backtest runs and generates a project of its own with the spec built in. Native Rust, Python, Node.js, WASM plus a C ABI hub for C, C++, C#, Go, Java, R — every binding returns the byte-identical manifest for the same spec.
 
             ### Install
 
